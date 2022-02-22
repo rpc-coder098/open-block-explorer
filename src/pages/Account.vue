@@ -2,14 +2,13 @@
 div.row.col-12
     div.row.col-12.gradient-box
     TransactionsTable(:account='account')
-
 </template>
 <script lang="ts">
 import { defineComponent } from 'vue';
 import TransactionsTable from 'components/TransactionsTable.vue';
 
 export default defineComponent({
-  name: 'PageIndex',
+  name: 'Account',
   props: {
     account: {
       type: String,
