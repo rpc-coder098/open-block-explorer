@@ -1,6 +1,6 @@
 <script lang="ts">
 import { Action, PaginationSettings, TransactionTableRow } from 'src/types';
-import { defineComponent } from 'vue';
+import { defineComponent, PropType } from 'vue';
 import DateField from 'src/components/DateField.vue';
 import AccountFormatter from 'src/components/Transaction/AccountFormat.vue';
 import ActionFormatter from 'src/components/Transaction/ActionFormat.vue';
@@ -17,6 +17,11 @@ export default defineComponent({
   props: {
     account: {
       type: String,
+      required: false,
+      default: null
+    },
+    actions: {
+      type: Object as PropType<Action[]>,
       required: false,
       default: null
     }
@@ -74,6 +79,9 @@ export default defineComponent({
   watch: {
     async account() {
       await this.loadTableData();
+    },
+    async actions() {
+      await this.loadTableData();
     }
   },
   computed: {
@@ -88,13 +96,19 @@ export default defineComponent({
     },
     noData(): boolean {
       return this.rows.length === 0;
+    },
+    hasActions(): boolean {
+      return this.actions != null && this.actions.length > 0;
     }
   },
   methods: {
     async loadTableData(): Promise<void> {
+      console.log(this.hasActions, this.actions);
       let tableData: Action[];
       if (this.isTransaction) {
         tableData = (await this.$api.getTransaction(this.account)).actions;
+      } else if (this.hasActions) {
+        tableData = this.actions;
       } else {
         tableData =
           this.account == null

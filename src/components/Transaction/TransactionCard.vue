@@ -4,7 +4,7 @@ import { copyToClipboard } from 'quasar';
 import { useStore } from 'src/store';
 
 export default defineComponent({
-  name: 'TransactionsTable',
+  name: 'TransactionsCard',
   setup() {
     const store = useStore();
     return {
